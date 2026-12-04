@@ -7,3 +7,4 @@ obj/
 TestResults/
 *.log
 bitacora_nolipate.txt
+publish/
