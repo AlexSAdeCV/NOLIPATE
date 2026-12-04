@@ -1,0 +1,52 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- M1: interfaz gráfica en Windows Forms. Genera NOLIPATE.exe. -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>Nolipate.WinForms</RootNamespace>
+    <AssemblyName>NOLIPATE</AssemblyName>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Nolipate.Core\Nolipate.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Update="FormMenu.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormMenu.Designer.cs">
+      <DependentUpon>FormMenu.cs</DependentUpon>
+    </Compile>
+    <Compile Update="FormJuego.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormJuego.Designer.cs">
+      <DependentUpon>FormJuego.cs</DependentUpon>
+    </Compile>
+    <Compile Update="FormVictoria.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormVictoria.Designer.cs">
+      <DependentUpon>FormVictoria.cs</DependentUpon>
+    </Compile>
+    <Compile Update="FormAyuda.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormAyuda.Designer.cs">
+      <DependentUpon>FormAyuda.cs</DependentUpon>
+    </Compile>
+    <Compile Update="FormPruebas.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="FormPruebas.Designer.cs">
+      <DependentUpon>FormPruebas.cs</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+</Project>
