@@ -87,10 +87,23 @@ namespace Nolipate.WinForms
                 Posicionar(c, it);
                 if (it.Fuente.HasValue)
                 {
-                    var nueva = new Font(it.Familia, Math.Max(1f, it.Fuente.Value * Escala), it.Estilo, GraphicsUnit.Pixel);
+                    float tamano = Math.Max(1f, it.Fuente.Value * Escala);
+                    // Si el tamaño no cambió se conserva la fuente actual. Ojo: Control.Font ignora una fuente
+                    // "igual" a la que ya tiene, así que liberar la anterior dejaría al control con una fuente liberada.
+                    if (it.Creada != null && Math.Abs(it.Creada.Size - tamano) < 0.01f && ReferenceEquals(c.Font, it.Creada))
+                        continue;
+
+                    var nueva = new Font(it.Familia, tamano, it.Estilo, GraphicsUnit.Pixel);
                     c.Font = nueva;
-                    it.Creada?.Dispose();
-                    it.Creada = nueva;
+                    if (ReferenceEquals(c.Font, nueva))
+                    {
+                        it.Creada?.Dispose();
+                        it.Creada = nueva;
+                    }
+                    else
+                    {
+                        nueva.Dispose();   // el control conservó su fuente; no se toca
+                    }
                 }
             }
             _raiz.ResumeLayout(true);
